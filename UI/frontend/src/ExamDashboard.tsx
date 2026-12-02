@@ -1,6 +1,7 @@
 import ScanSheetWorkspace from './ScanSheetWorkspace'
 import { NO_EXAM_CODE } from './examCode'
-import GradedSheetPreview, { readPreview, type SheetPreview } from './GradedSheetPreview'
+import GradedSheetPreview from './GradedSheetPreview'
+import { readPreview, type SheetPreview } from './sheetPreview'
 import { api,examLabel,jsonRequest,sampleId,type Assessment } from './assessments'
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
@@ -37,16 +38,19 @@ export default function ExamDashboard(props: Props) {
   const [answerCode,setAnswerCode]=useState(firstCode)
   const [chosen,setChosen]=useState(props.initialPaper??'')
   const [showPractice,setShowPractice]=useState(!!props.initialPaper)
-  const [file,setFile]=useState<File|null>(null)
+  const [upload,setUpload]=useState<{file:File;url:string}|null>(null)
+  const file=upload?.file??null
+  function setFile(next:File|null){setUpload(next?{file:next,url:URL.createObjectURL(next)}:null)}
+  useEffect(()=>()=>{if(upload)URL.revokeObjectURL(upload.url)},[upload])
   const id=sampleId(exam), course=id?courses[id]:undefined
   const group=course?.data.students.filter(s=>s.code===answerCode)??[]
   const paperId=group.find(p=>p.id===chosen)?.id??group[0]?.id??''
   function chooseCode(c:string){setCode(c);if(c!==NO_EXAM_CODE||exam.keys[c])setAnswerCode(c)}
-  return <Desk {...props} key={JSON.stringify([paperId,code,answerCode,!!file])} file={file} setFile={setFile}
+  return <Desk {...props} key={JSON.stringify([paperId,code,answerCode,!!file])} file={file} preview={upload?.url??''} setFile={setFile}
     code={code} keyCode={answerCode} chooseCode={chooseCode} chooseKey={setAnswerCode} showPractice={showPractice} selectPaper={id=>{setFile(null);setShowPractice(true);setChosen(id)}} paperId={paperId}/>
 }
-type DeskProps=Props & {showPractice:boolean;file:File|null;setFile:(f:File)=>void;code:string;keyCode:string;chooseCode:(c:string)=>void;chooseKey:(c:string)=>void;selectPaper:(p:string)=>void;paperId:string}
-function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,openBatch,exam,catalog,changeCourse,code,keyCode,chooseCode,chooseKey,file,setFile}: DeskProps){
+type DeskProps=Props & {showPractice:boolean;preview:string;file:File|null;setFile:(f:File)=>void;code:string;keyCode:string;chooseCode:(c:string)=>void;chooseKey:(c:string)=>void;selectPaper:(p:string)=>void;paperId:string}
+function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,openBatch,exam,catalog,changeCourse,code,keyCode,chooseCode,chooseKey,file,preview,setFile}: DeskProps){
   const courseId=exam.id, id=sampleId(exam), course=id?courses[id]:undefined
   const size=exam.size, keys=exam.keys, codes=Object.keys(keys), key=keys[keyCode]
   const papers=course?.data.students??[], group=papers.filter(p=>p.code===keyCode), paper=group.find(p=>p.id===paperId)
@@ -54,14 +58,13 @@ function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,op
   function keyMatches(c:string){return keys[c].join('')===(course?.data.keys as Record<string,string[]>|undefined)?.[c]?.join('')}
   const batchKeys={...keys,[NO_EXAM_CODE]:key}
   function setSize(n:number){if(size!==n){const candidate=catalog.find(x=>x.size===n&&x.course===exam.course)??catalog.find(x=>x.size===n);if(candidate)changeCourse(candidate.id)}}
-  const [preview,setPreview]=useState(''),[camera,setCamera]=useState(false),[confirm,setConfirm]=useState(false)
+  const [camera,setCamera]=useState(false),[confirm,setConfirm]=useState(false)
   const [aligned,setAligned]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[elapsed,setElapsed]=useState<number|null>(null)
   const [graded,setGraded]=useState<Result|null>(null),[saved,setSaved]=useState(false),[onlyWrong,setOnlyWrong]=useState(false)
   const [marked,setMarked]=useState<SheetPreview>()
   const saveId=useRef(crypto.randomUUID())
   const input=useRef<HTMLInputElement>(null), controller=useRef<AbortController|null>(null)
   useEffect(()=>()=>controller.current?.abort(),[])
-  useEffect(()=>{if(!file)return;const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url)},[file])
   const filename=paper ? paper.id+'.png' : 'sample20.png'
   const source=paper && id ? '/api/exam-files/'+courseId+'/phieu/'+paperPath(id,paper) : '/form'+size+'.png'
   const img=file?preview:courseId==='graphic'&&exam.max_score===10&&paper&&originalKeys?'/api/exam-files/graphic/da_cham/'+paper.id+'.webp':source

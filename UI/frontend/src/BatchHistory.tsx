@@ -1,6 +1,7 @@
 import { useEffect,useState } from 'react'
 import { api,errorText,examLabel,examTitle,type Assessment,type BatchDetail,type BatchSummary } from './assessments'
-import GradedSheetPreview,{readPreview} from './GradedSheetPreview'
+import GradedSheetPreview from './GradedSheetPreview'
+import {readPreview} from './sheetPreview'
 
 type Detail={annotated_sheet?:string;grade:{correct:number;final_score:number;items:{question:number;status:string;answer:string|null;correct_answer:string;points:number}[]}}
 export default function BatchHistory({exam,selected,select,resume,reports}:{exam:Assessment;selected:string;select:(id:string)=>void;resume:(b:BatchDetail)=>void;reports:boolean}){
@@ -8,14 +9,14 @@ export default function BatchHistory({exam,selected,select,resume,reports}:{exam
   const [list,setList]=useState<BatchSummary[]>([]),[batch,setBatch]=useState<BatchDetail>(),[path,setPath]=useState('')
   const [detail,setDetail]=useState<Detail>(),[error,setError]=useState(''),[loading,setLoading]=useState(true)
   useEffect(()=>{const c=new AbortController()
-    async function load(){setLoading(true);setError('');setBatch(undefined);setPath('');setOriginal(false)
+    async function load(){setLoading(true);setError('');setBatch(undefined);setPath('');setDetail(undefined);setOriginal(false)
       try{const rows=await api<BatchSummary[]>('batches?exam_id='+exam.id,{signal:c.signal});setList(rows)
         if(selected&&rows.some(b=>b.id===selected))setBatch(await api<BatchDetail>('batches/'+selected,{signal:c.signal}))
       }catch(e){if(!c.signal.aborted)setError(errorText(e))}finally{if(!c.signal.aborted)setLoading(false)}}
     void load();return ()=>c.abort()
   },[exam.id,selected])
-  useEffect(()=>{const c=new AbortController();setDetail(undefined)
-    if(path&&batch)api<Detail>('batches/'+batch.id+'/paper?path='+encodeURIComponent(path),{signal:c.signal}).then(setDetail).catch(e=>{if(!c.signal.aborted)setError(errorText(e))})
+  useEffect(()=>{const c=new AbortController()
+    if(path&&batch)api<Detail>('batches/'+batch.id+'/paper?path='+encodeURIComponent(path),{signal:c.signal}).then(data=>{if(!c.signal.aborted)setDetail(data)}).catch(e=>{if(!c.signal.aborted)setError(errorText(e))})
     return ()=>c.abort()
   },[path,batch])
   async function exportResults(csv=false){

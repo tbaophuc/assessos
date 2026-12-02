@@ -34,7 +34,7 @@ def web_repository():
     return OMRRepository(WEB_DATA / "submissions.db")
 
 TEMPLATE = json.loads((ROOT / "configs/sheet_template.json").read_text(encoding="utf-8"))
-FORM40 = json.loads((ROOT / "outputs/Form40_VI_6SBD/template_40.json").read_text(encoding="utf-8"))
+FORM40 = json.loads((ROOT / "configs/sheet_template_40.json").read_text(encoding="utf-8"))
 CONFIG = json.loads((ROOT / "configs/omr.json").read_text(encoding="utf-8"))
 app = FastAPI(
     title="OMR Assessment Studio API",

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exam } from './ExamPage'
-import { readPreview, type SheetPreview } from './GradedSheetPreview'
+import { readPreview, type SheetPreview } from './sheetPreview'
 
 type Grade = {
   correct: number

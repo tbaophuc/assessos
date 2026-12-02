@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exam } from './ExamPage'
 import TrialGrade from './TrialGrade'
-import GradedSheetPreview, { type SheetPreview } from './GradedSheetPreview'
+import GradedSheetPreview from './GradedSheetPreview'
+import { type SheetPreview } from './sheetPreview'
 
 type Props = {
   exam: Exam | null

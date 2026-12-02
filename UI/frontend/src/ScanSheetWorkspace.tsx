@@ -1,6 +1,7 @@
 import { Camera, FileImage, FolderClock, ScanLine, Upload } from 'lucide-react'
 import { NO_EXAM_CODE } from './examCode'
-import GradedSheetPreview, { type SheetPreview } from './GradedSheetPreview'
+import GradedSheetPreview from './GradedSheetPreview'
+import { type SheetPreview } from './sheetPreview'
 import type { ReactNode } from 'react'
 
 type Props = {

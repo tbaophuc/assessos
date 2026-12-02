@@ -3,7 +3,7 @@
 from pathlib import Path
 import sqlite3
 
-PROJECT_ROOT = Path(r"F:\VS saves\Project_ImageProcessing")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "omr_results.db"
 
 

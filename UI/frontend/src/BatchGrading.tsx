@@ -3,7 +3,8 @@ import { FolderOpen, Files, Play, Library } from 'lucide-react'
 import { api,batchName,examLabel,errorText,jsonRequest,sampleId,type Assessment,type BatchDetail,type BatchSummary } from './assessments'
 import { courses,courseForPath,paperPath } from './examCourses'
 import { NO_EXAM_CODE } from './examCode'
-import GradedSheetPreview,{readPreview,type SheetPreview} from './GradedSheetPreview'
+import GradedSheetPreview from './GradedSheetPreview'
+import {readPreview,type SheetPreview} from './sheetPreview'
 
 type Row={path:string; code:string; answerCode:string; file?:File; url?:string; selected:boolean; status:string; score?:number|null; correct?:number|null; error?:string|null}
 type Props={exam:Assessment; resume?:BatchDetail; initialFiles?:File[]; detect:(id:string,files:File[])=>void; history:(id?:string)=>void; fresh:()=>void}

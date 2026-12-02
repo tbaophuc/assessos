@@ -19,7 +19,7 @@ def main():
     parser.add_argument("image", type=Path, nargs="?", default=HERE / "02_phieu_da_to.png")
     parser.add_argument("--out", type=Path, default=HERE / "ket_qua")
     args = parser.parse_args()
-    template = json.loads((HERE / "template_40.json").read_text())
+    template = json.loads((ROOT / "configs/sheet_template_40.json").read_text(encoding="utf-8"))
     config = json.loads((ROOT / "configs/omr.json").read_text())
     key = load_answer_key(HERE / "dap_an_40.json", 40)
     image = read_image(args.image)

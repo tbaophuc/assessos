@@ -4,17 +4,17 @@ import GradedSheetPreview from './GradedSheetPreview'
 import {readPreview} from './sheetPreview'
 
 type Detail={annotated_sheet?:string;grade:{correct:number;final_score:number;items:{question:number;status:string;answer:string|null;correct_answer:string;points:number}[]}}
-export default function BatchHistory({exam,selected,select,resume,reports}:{exam:Assessment;selected:string;select:(id:string)=>void;resume:(b:BatchDetail)=>void;reports:boolean}){
+export default function BatchHistory({exam,selected,select,resume,reports,initialPath}:{initialPath:string;exam:Assessment;selected:string;select:(id:string)=>void;resume:(b:BatchDetail)=>void;reports:boolean}){
   const [original,setOriginal]=useState(false)
   const [list,setList]=useState<BatchSummary[]>([]),[batch,setBatch]=useState<BatchDetail>(),[path,setPath]=useState('')
   const [detail,setDetail]=useState<Detail>(),[error,setError]=useState(''),[loading,setLoading]=useState(true)
   useEffect(()=>{const c=new AbortController()
-    async function load(){setLoading(true);setError('');setBatch(undefined);setPath('');setDetail(undefined);setOriginal(false)
+    async function load(){setLoading(true);setError('');setBatch(undefined);setPath(initialPath);setDetail(undefined);setOriginal(false)
       try{const rows=await api<BatchSummary[]>('batches?exam_id='+exam.id,{signal:c.signal});setList(rows)
         if(selected&&rows.some(b=>b.id===selected))setBatch(await api<BatchDetail>('batches/'+selected,{signal:c.signal}))
       }catch(e){if(!c.signal.aborted)setError(errorText(e))}finally{if(!c.signal.aborted)setLoading(false)}}
     void load();return ()=>c.abort()
-  },[exam.id,selected])
+  },[exam.id,selected,initialPath])
   useEffect(()=>{const c=new AbortController()
     if(path&&batch)api<Detail>('batches/'+batch.id+'/paper?path='+encodeURIComponent(path),{signal:c.signal}).then(data=>{if(!c.signal.aborted)setDetail(data)}).catch(e=>{if(!c.signal.aborted)setError(errorText(e))})
     return ()=>c.abort()
@@ -32,7 +32,7 @@ export default function BatchHistory({exam,selected,select,resume,reports}:{exam
   const preview=detail&&readPreview(detail)
   const current=list.find(b=>b.id===batch?.id)
   return <section className="studio-panel saved-grades"><header><div><h2>{reports?'Batch reports':'Grading history'}</h2>
-    <p>{examLabel(exam)}</p></div>{batch&&<button onClick={()=>select('')}>All batches</button>}</header>
+    <p>{examLabel(exam)}</p></div>{batch&&<button onClick={()=>select('')}>{reports?'All batches':'Back to course'}</button>}</header>
     {error&&<p role="alert">{error}</p>}
     {loading?<p>Loading batches…</p>:!batch?<>{list.length?list.map(b=><button className="archive-row" key={b.id} onClick={()=>select(b.id)}><strong>{b.name}</strong><span>{b.created_at} UTC · {b.graded}/{b.total} saved · {b.errors} errors</span></button>):<p>No saved batches yet. Grade sheets in Batch grading to see them here.</p>}</>:<>
       <header><div><h3>{batch.name}</h3><p>{examLabel(batch.exam)} · Form{batch.exam.size} · Key revision {batch.exam.revision}</p></div>

@@ -8,7 +8,7 @@ import pytest
 from core.answer_detection import validate_template, recognize_answers
 from core.image_pipeline import process_sheet
 from core.input_adapter import prepare_omr_input
-from demo_omr import read_image
+from scripts.demo_omr import read_image
 from scripts.generate_test_data import fill_sheet, camera_image, PROFILES
 from scripts.evaluate_omr import compare, read_csv
 

@@ -8,7 +8,7 @@ import sqlite3
 import cv2
 
 from core.grading import grade_answers
-from demo_omr import read_image
+from scripts.demo_omr import read_image
 from utils.visualization import draw_graded_sheet
 
 

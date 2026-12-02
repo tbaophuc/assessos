@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from database.db import get_connection
 
 SAMPLES = {
+    "data-science-ai": ("Data Science and Artificial Intelligence", "Data_Science_and_Artificial_Intelligence_Form20", 20),
     "graphic": ("Graphic Design", "Graphic_Design_Form40", 40),
     "marketing": ("Marketing Research", "Marketing_Research_Form40", 40),
     "big-data": ("Big Data", "Big_Data_Form20", 20),
@@ -52,6 +53,11 @@ class ExamInput(BaseModel):
     revision: int = 0
 
 
+class TrashSelection(BaseModel):
+    ids: list[str] = Field(min_length=1)
+    trashed: bool
+
+
 class PaperInput(BaseModel):
     path: str = Field(min_length=1, max_length=1024)
     code: str
@@ -90,6 +96,8 @@ def assessment_routes(db_path, library, grade_sheet):
         db.execute("BEGIN IMMEDIATE")
         if "max_score" not in {col["name"] for col in db.execute("PRAGMA table_info(assessments)")}:
             db.execute("ALTER TABLE assessments ADD COLUMN max_score INTEGER NOT NULL DEFAULT 10 CHECK(max_score IN (10,100))")
+        if "trashed_at" not in {col["name"] for col in db.execute("PRAGMA table_info(grading_batches)")}:
+            db.execute("ALTER TABLE grading_batches ADD COLUMN trashed_at TEXT")
         for ident, (course, folder, size) in SAMPLES.items():
             keys = json.loads((library / folder / "dataset.json").read_text(encoding="utf-8-sig"))["keys"]
             db.execute("INSERT OR IGNORE INTO assessments(id,course,title,size,keys_json,revision) VALUES (?,?,?,?,?,1)",
@@ -161,18 +169,75 @@ def assessment_routes(db_path, library, grade_sheet):
                            [(ident,p.path,p.code,p.answer_code) for p in body.papers])
         return {"id":ident}
 
+    @router.get("/history/folders")
+    def history_folders(course: str = "", trashed: bool = False):
+        with connection() as db:
+            return [dict(r) for r in db.execute("""
+                SELECT b.id,b.name,json_extract(b.snapshot,'$.course') AS course,b.created_at,
+                       b.trashed_at,count(*) AS papers
+                FROM grading_batches b JOIN batch_papers p ON p.batch_id=b.id
+                WHERE (b.trashed_at IS NOT NULL)=? AND (?='' OR json_extract(b.snapshot,'$.course')=? COLLATE NOCASE)
+                GROUP BY b.id ORDER BY COALESCE(b.trashed_at,b.created_at) DESC,b.rowid DESC""",
+                (trashed,course,course))]
+
+    @router.post("/history/trash")
+    def change_trash(body: TrashSelection):
+        ids = set(body.ids)
+        with connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            for ident in ids:
+                cur = db.execute("""UPDATE grading_batches SET trashed_at=CASE WHEN ?
+                    THEN COALESCE(trashed_at,CURRENT_TIMESTAMP) ELSE NULL END WHERE id=?""",(body.trashed,ident))
+                if not cur.rowcount:
+                    raise HTTPException(404, "Batch not found.")
+        return {"updated":len(ids)}
+
+    @router.get("/history/courses")
+    def history_courses():
+        with connection() as db:
+            return [dict(r) for r in db.execute("""
+                SELECT json_extract(b.snapshot,'$.course') AS course, COUNT(*) AS papers,
+                       COUNT(DISTINCT b.id) AS batches, MAX(p.graded_at) AS latest
+                FROM grading_batches b JOIN batch_papers p ON p.batch_id=b.id
+                WHERE b.trashed_at IS NULL AND p.status='graded' GROUP BY course COLLATE NOCASE
+                ORDER BY latest DESC, course COLLATE NOCASE""")]
+
+    @router.get("/history/papers")
+    def history_papers(course: str):
+        with connection() as db:
+            return [dict(r) for r in db.execute("""
+                SELECT b.id AS batch_id,b.exam_id,b.name AS batch,p.path,p.code,p.correct,p.score,p.graded_at,
+                       json_extract(b.snapshot,'$.size') AS size,
+                       COALESCE(json_extract(b.snapshot,'$.max_score'),10) AS max_score
+                FROM grading_batches b JOIN batch_papers p ON p.batch_id=b.id
+                WHERE json_extract(b.snapshot,'$.course')=? COLLATE NOCASE AND b.trashed_at IS NULL AND p.status='graded'
+                ORDER BY p.graded_at DESC,p.rowid DESC""",(course,))]
+
     @router.get("/batches")
     def batches(exam_id: str):
         with connection() as db:
-            return [dict(r) for r in db.execute("""SELECT b.id,b.name,b.created_at,COUNT(*) AS total,
-                SUM(p.status='graded') AS graded,SUM(p.status='error') AS errors,AVG(p.score) AS average
-                FROM grading_batches b JOIN batch_papers p ON b.id=p.batch_id WHERE b.exam_id=?
-                GROUP BY b.id ORDER BY b.created_at DESC,b.rowid DESC""", (exam_id,))]
+            return [dict(r) for r in db.execute("""
+                WITH summary AS (
+                    SELECT b.id,b.rowid AS sequence,b.name,b.snapshot,b.created_at,COUNT(*) AS total,
+                           SUM(p.status='graded') AS graded,SUM(p.status='error') AS errors,AVG(p.score) AS average
+                    FROM grading_batches b JOIN batch_papers p ON b.id=p.batch_id WHERE b.exam_id=? AND b.trashed_at IS NULL
+                    GROUP BY b.id
+                )
+                SELECT s.id,s.name,s.created_at,s.total,s.graded,s.errors,s.average,
+                    (s.total=1 AND s.graded=1 AND EXISTS (
+                        SELECT 1 FROM summary newer
+                        JOIN batch_papers n ON n.batch_id=newer.id
+                        JOIN batch_papers old ON old.batch_id=s.id AND old.digest=n.digest
+                        WHERE newer.sequence>s.sequence AND newer.total>1 AND newer.graded=newer.total
+                          AND newer.snapshot=s.snapshot AND old.code=n.code AND old.answer_code=n.answer_code
+                          AND old.score=n.score AND (old.path=n.path OR substr(n.path,-length(old.path)-1)='/'||old.path)
+                    )) AS included_in_batch
+                FROM summary s ORDER BY s.created_at DESC,s.sequence DESC""", (exam_id,))]
 
     @router.get("/batches/{ident}")
     def batch(ident: str):
         with connection() as db:
-            b = db.execute("SELECT * FROM grading_batches WHERE id=?", (ident,)).fetchone()
+            b = db.execute("SELECT * FROM grading_batches WHERE id=? AND trashed_at IS NULL", (ident,)).fetchone()
             if not b:
                 raise HTTPException(404, "Batch not found.")
             papers = db.execute("""SELECT path,code,answer_code,status,error,score,correct,graded_at
@@ -197,7 +262,7 @@ def assessment_routes(db_path, library, grade_sheet):
     def grade_batch(ident: str, file: UploadFile, path: str = Form(...), already_aligned: bool = Form(False)):
         with connection() as db:
             row = db.execute("""SELECT p.*,b.snapshot FROM batch_papers p JOIN grading_batches b ON b.id=p.batch_id
-                WHERE p.batch_id=? AND p.path=?""", (ident,path)).fetchone()
+                WHERE p.batch_id=? AND p.path=? AND b.trashed_at IS NULL""", (ident,path)).fetchone()
             if not row:
                 raise HTTPException(404, "Sheet is not in this batch.")
         exam = snapshot_exam(row["snapshot"])
@@ -221,6 +286,9 @@ def assessment_routes(db_path, library, grade_sheet):
         source = file.file.read()
         digest = sha256(source).hexdigest()
         with connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT trashed_at FROM grading_batches WHERE id=?", (ident,)).fetchone()["trashed_at"] is not None:
+                raise HTTPException(409, "Restore this batch before grading.")
             cursor = db.execute("""UPDATE batch_papers SET status='graded',error=NULL,score=?,correct=?,
                 grade_json=?,preview=?,digest=?,graded_at=CURRENT_TIMESTAMP WHERE batch_id=? AND path=? AND status!='graded'""",
                 (grade["final_score"],grade["correct"],json.dumps(grade),result.get("annotated_sheet"),digest,ident,path))

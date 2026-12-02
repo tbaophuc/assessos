@@ -9,7 +9,7 @@ from core.grading import grade_answers
 from core.image_pipeline import process_sheet
 from core.integration import recognize_aligned_sheet
 from database.repository import OMRRepository
-from demo_omr import read_image
+from scripts.demo_omr import read_image
 
 ROOT = Path(__file__).resolve().parents[1]
 

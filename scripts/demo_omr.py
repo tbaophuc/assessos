@@ -3,9 +3,14 @@ import argparse
 import json
 from collections import Counter
 from pathlib import Path
+import sys
 
 import cv2
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 
 from core.image_pipeline import process_sheet
 from core.input_adapter import prepare_omr_input
@@ -15,8 +20,6 @@ from core.review import crop_question_row, load_corrections, review_and_regrade
 from core.errors import OMRValidationError
 from core.validation import load_unique_json
 from utils.visualization import draw_graded_sheet
-
-ROOT = Path(__file__).resolve().parent
 
 
 def read_image(path, flag=cv2.IMREAD_GRAYSCALE):

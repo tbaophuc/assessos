@@ -14,7 +14,7 @@ from core.image_pipeline import process_sheet
 from core.input_adapter import prepare_omr_input
 from core.preprocessing import gaussian_blur, binarize
 from core.validation import load_unique_json
-from demo_omr import read_image, save_image
+from scripts.demo_omr import read_image, save_image
 from utils.visualization import draw_graded_sheet
 
 ROOT = Path(__file__).resolve().parents[1]

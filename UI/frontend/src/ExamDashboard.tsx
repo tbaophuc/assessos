@@ -1,8 +1,9 @@
+import ScoreDistribution from './ScoreDistribution'
 import ScanSheetWorkspace from './ScanSheetWorkspace'
 import { NO_EXAM_CODE } from './examCode'
 import GradedSheetPreview from './GradedSheetPreview'
 import { readPreview, type SheetPreview } from './sheetPreview'
-import { api,examLabel,jsonRequest,sampleId,type Assessment } from './assessments'
+import { api,newBatchId,examLabel,jsonRequest,sampleId,type Assessment } from './assessments'
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
 import { ScanLine, Layers, Camera, CloudUpload, Play, SlidersHorizontal, Contact, Trophy, ListChecks, ChartColumn, FileSpreadsheet, FileText, Save, CircleCheck, X, ClipboardList, Check, Images, Timer, Files, Activity, FolderOpen, ChevronRight } from 'lucide-react'
@@ -62,7 +63,7 @@ function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,op
   const [aligned,setAligned]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[elapsed,setElapsed]=useState<number|null>(null)
   const [graded,setGraded]=useState<Result|null>(null),[saved,setSaved]=useState(false),[onlyWrong,setOnlyWrong]=useState(false)
   const [marked,setMarked]=useState<SheetPreview>()
-  const saveId=useRef(crypto.randomUUID())
+  const saveId=useRef(newBatchId())
   const input=useRef<HTMLInputElement>(null), controller=useRef<AbortController|null>(null)
   useEffect(()=>()=>controller.current?.abort(),[])
   const filename=paper ? paper.id+'.png' : 'sample20.png'
@@ -78,7 +79,7 @@ function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,op
   const result=graded??sample
   const subject=exam.course
   function choose(f:File){if(!['image/jpeg','image/png'].includes(f.type)||f.size>10*1024*1024){setMessage('Choose a JPG or PNG up to 10 MB.');return}
-    setFile(f);setGraded(null);setMarked(undefined);setSaved(false);saveId.current=crypto.randomUUID();setElapsed(null);setOnlyWrong(false);setMessage('');setAligned(false)}
+    setFile(f);setGraded(null);setMarked(undefined);setSaved(false);saveId.current=newBatchId();setElapsed(null);setOnlyWrong(false);setMessage('');setAligned(false)}
   async function run(save=false){if(busy)return;setConfirm(false);setBusy(true);setMessage('');const abort=new AbortController();controller.current=abort
     try{const image=file??new File([await(await fetch(source,{signal:abort.signal})).blob()],filename,{type:'image/png'})
       const body=new FormData();body.append('file',image);body.append('answers',JSON.stringify(key));body.append('exam_code',code);body.append('form_size',String(size));body.append('confirmed_form20','true');body.append('already_aligned',String(file?aligned:!!paper))
@@ -100,7 +101,6 @@ function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,op
   }
   async function excel(){if(!result)return;try{const {Workbook}=await import('exceljs');const wb=new Workbook();const ws=wb.addWorksheet('Results');ws.addRow([subject,'Exam code',code,'Score',result.final_score,'Max score',result.max_score]);ws.addRow(['Question','Detected answer','Answer key','Status','Score']);result.items.forEach(i=>ws.addRow([i.question,i.answer,i.correct_answer,i.status,i.points]));download(new Blob([await wb.xlsx.writeBuffer()]),'OMR-'+code+'.xlsx')}catch{setMessage('Excel export failed. Try again.')}}
   const name=file?.name??(paper?.id??'Choose a sheet to grade')
-  const bars=codes.map(c=>{const g=papers.filter(p=>p.code===c);return g.reduce((a,p)=>a+p.correct*exam.max_score/size,0)/Math.max(1,g.length)})
   const captureControls=<>
     <input hidden type="file" accept="image/jpeg,image/png" ref={input} onChange={(e:ChangeEvent<HTMLInputElement>)=>{const f=e.target.files?.[0];if(f)choose(f);e.target.value=''}}/>
     {camera&&<Capture close={()=>setCamera(false)} accept={choose}/>}
@@ -139,7 +139,8 @@ function Desk({scanOnly,openHistory,showPractice,paperId,selectPaper,openExam,op
     <section className="dw-box dw-score"><Title icon={Trophy}>Grading result</Title><div><CircleCheck/><span><b>{result?'Score: '+format(result.final_score)+'/'+result.max_score:'Awaiting grading'}</b><small>{result?result.correct+'/'+size+' correct':'Grade a sheet to see its score'}</small></span></div></section>
     <section className="dw-box dw-key"><header><Title icon={ListChecks}>Answer key</Title>{result&&<button aria-pressed={onlyWrong} onClick={()=>setOnlyWrong(!onlyWrong)}>{onlyWrong?'Show all':'Incorrect only'}</button>}</header><div className="answer-matrix">{key.map((k,i)=>{const item=result?.items[i];const miss=item&&item.points===0;return (!onlyWrong||miss)&&<div key={i} className={miss?'miss':''} title={'Question '+(i+1)+': '+(item?.answer??'—')+' / '+k}><small>{i+1}</small><b>{k}</b></div>})}</div>{onlyWrong&&result?.correct===size&&<small>All answers are correct.</small>}</section>
     <section className="dw-box dw-stat"><Title icon={Activity}>Exam statistics</Title><div><span><Files/><b>{course?papers.length:size}</b><small>{course?'Sample sheets':'Questions per sheet'}</small></span><span><Layers/><b>{codes.filter(c=>c!==NO_EXAM_CODE).length}</b><small>Exam code</small></span><span><Timer/><b>{elapsed===null?'—':format(elapsed)+' s'}</b><small>Grading time</small></span></div></section>
-    <section className="dw-box dw-chart"><Title icon={ChartColumn}>{originalKeys&&courseId==='machine-learning'?'Expected class average':originalKeys?'Sample average by code':'Correct and incorrect answers'}</Title><div className="bars">{(originalKeys?bars:[result?.correct??0,result?size-result.correct:0]).map((v,i)=><div key={i}><small>{originalKeys||result?format(v):'—'}</small><i style={{height:(v/(originalKeys?exam.max_score:size)*60)+'%'}}/><small>{originalKeys?codes[i]:i?'Incorrect':'Correct'}</small></div>)}</div></section>
+    <section className="dw-box dw-chart"><Title icon={ChartColumn}>Class score distribution</Title>
+      <ScoreDistribution key={exam.id} exam={exam} sample={originalKeys?papers.map(p=>p.correct):[]}/></section>
     <footer className="dw-footer"><span role="status" title={message}><Check/>{message||'Ready to grade'}</span><button disabled={!result} onClick={excel}><FileSpreadsheet/>Export Excel</button><button disabled={!result} onClick={()=>window.print()}><FileText/>Export PDF</button><button disabled={busy||!result||saved} onClick={()=>void run(true)}><Save/>{saved?'Saved':'Save results'}</button></footer>
     {confirm&&<dialog open className="dw-dialog"><Title icon={ScanLine}>Confirm sheet details</Title><p>Is this {size}-question sheet upright, with all four corners visible and exam code {code}?</p><label><input type="checkbox" checked={aligned} onChange={e=>setAligned(e.target.checked)}/> Image already aligned to 1200 × 1700 px</label><button onClick={()=>setConfirm(false)}><X size={14}/> Cancel</button><button onClick={()=>run(true)}>Confirm and grade</button></dialog>}
     {captureControls}

@@ -10,7 +10,7 @@ from core.errors import OMRValidationError
 from core.input_adapter import prepare_omr_input
 from core.integration import recognize_aligned_sheet
 from core.grading import grade_answers, load_answer_key
-from demo_omr import read_image
+from scripts.demo_omr import read_image
 
 ROOT = Path(__file__).resolve().parents[1]
 

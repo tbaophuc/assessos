@@ -91,7 +91,7 @@ Mỗi item có đáp án đọc được, đáp án chuẩn, trạng thái, resu
 - `correct + wrong = 20`; blank/multiple/uncertain là tập con của wrong.
 - final_score có ngay; needs_review không khóa điểm.
 
-Trong `demo_omr.py`, file này được ghi **trước khi áp dụng correction**.
+Trong `scripts/demo_omr.py`, file này được ghi **trước khi áp dụng correction**.
 Muốn xem điểm sau sửa, đọc `review/results.json` → `grade`.
 
 ## 4. review — dữ liệu giáo viên sửa
@@ -175,13 +175,13 @@ Chạy từ `D:\OMR_grading_system` bằng Python trong môi trường project:
 
 ```powershell
 # Chỉ nhận dạng → recognition/results.json
-python demo_omr.py
+python scripts/demo_omr.py
 
 # Nhận dạng + chấm + ảnh kết quả
-python demo_omr.py --answer-key configs/answer_key.json --visualize
+python scripts/demo_omr.py --answer-key configs/answer_key.json --visualize
 
 # Thêm correction minh họa → review/results.json và ảnh sau review
-python demo_omr.py --answer-key configs/answer_key.json --corrections configs/corrections_demo.json --visualize
+python scripts/demo_omr.py --answer-key configs/answer_key.json --corrections configs/corrections_demo.json --visualize
 
 # Tạo ví dụ dấu tô nhân tạo
 python -m scripts.demo_visualization

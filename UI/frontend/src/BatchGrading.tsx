@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FolderOpen, Files, Play, Library } from 'lucide-react'
-import { api,batchName,examLabel,errorText,jsonRequest,sampleId,type Assessment,type BatchDetail,type BatchSummary } from './assessments'
+import { api,batchName,newBatchId,errorText,jsonRequest,sampleId,type Assessment,type BatchDetail,type BatchSummary } from './assessments'
 import { courses,courseForPath,paperPath } from './examCourses'
 import { NO_EXAM_CODE } from './examCode'
 import GradedSheetPreview from './GradedSheetPreview'
@@ -30,10 +30,12 @@ export default function BatchGrading({exam,resume,initialFiles,detect,history,fr
     })
   }
   const [rows,setRows]=useState<Row[]>(()=>resume?resume.papers.map(p=>({...p,answerCode:p.answer_code,selected:p.status!=='graded'})):newRows(initialFiles??[]))
-  const [id,setId]=useState(resume?.id??''), token=useRef(resume?.id??crypto.randomUUID())
+  const [id,setId]=useState(resume?.id??''), token=useRef(resume?.id??newBatchId())
   const [name,setName]=useState(resume?.name??batchName)
   const [aligned,setAligned]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState('')
   const [recent,setRecent]=useState<BatchSummary[]>([])
+  const [showIncluded,setShowIncluded]=useState(false)
+  const visible=recent.filter(b=>showIncluded||!b.included_in_batch)
   const [view,setView]=useState<{path:string;sheet:SheetPreview}>()
   const viewRequest=useRef(0), active=useRef<AbortController|null>(null), folder=useRef<HTMLInputElement>(null), files=useRef<HTMLInputElement>(null)
   const [refresh,setRefresh]=useState(0)
@@ -61,15 +63,16 @@ export default function BatchGrading({exam,resume,initialFiles,detect,history,fr
     const added=newRows(images).filter(r=>{if(paths.has(r.path))return false;paths.add(r.path);return true})
     setRows([...rows,...added]);setNotice(added.length+' sheets added.')
   }
+  const libraryOnly=rows.length>0&&rows.every(r=>r.url&&!r.file)
   function addSamples(){
     const samples=new Map(library.map(p=>[p.path,p]))
-    if(id){setRows(rows.map(r=>({...r,url:samples.get(r.path)?.url??r.url})));setAligned(true);return}
+    if(id){setRows(rows.map(r=>({...r,url:samples.get(r.path)?.url??r.url})));return}
     const known=new Set(rows.map(r=>r.path))
     const added=library.filter(p=>!known.has(p.path)).map(p=>{
       const code=fallback===NO_EXAM_CODE?fallback:codes.includes(p.code)?p.code:''
       return {...p,code,answerCode:code===NO_EXAM_CODE?uncodedKey:code,selected:true,status:'pending'}
     })
-    setRows([...rows,...added]);setAligned(true);setNotice('Library sheets are already aligned.')
+    setRows([...rows,...added]);setNotice('Library sheets are already aligned.')
   }
   const pending=rows.filter(r=>r.selected&&r.status!=='graded')
   const missingCodes=pending.filter(r=>!r.code||!Object.hasOwn(exam.keys,r.answerCode)).length
@@ -98,7 +101,7 @@ export default function BatchGrading({exam,resume,initialFiles,detect,history,fr
         try{
           let image=r.file
           if(!image){const res=await fetch(r.url!,{signal:c.signal});if(!res.ok)throw Error('Could not load this sample.');image=new File([await res.blob()],r.path.split('/').at(-1)!)}
-          const body=new FormData();body.append('path',r.path);body.append('file',image);body.append('already_aligned',String(aligned))
+          const body=new FormData();body.append('path',r.path);body.append('file',image);body.append('already_aligned',String(r.file?aligned:true))
           const data=await api<ResponseGrade>('batches/'+batch+'/grade',{method:'POST',body,signal:c.signal})
           patch(r.path,{status:'graded',correct:data.grade.correct,score:data.grade.final_score})
           const sheet=readPreview(data);if(!shown&&sheet){shown=true;setView({path:r.path,sheet})}
@@ -108,7 +111,7 @@ export default function BatchGrading({exam,resume,initialFiles,detect,history,fr
     finally{active.current=null;setBusy(false);setRefresh(n=>n+1)}
   }
   return <div className="batch-workspace"><section className="studio-panel">
-    <header><div><h2>{finished?name:id?'Saved batch':'Prepare a batch'}</h2><p>{examLabel(exam)} · {exam.size} questions · {exam.max_score}-point scale · Key revision {exam.revision}</p></div>
+    <header><div><h2>{finished?name:id?'Saved batch':'Prepare a batch'}</h2>{id&&<p>{exam.size} questions · {exam.max_score}-point scale · Key revision {exam.revision}</p>}</div>
     {id&&<button disabled={busy} onClick={fresh}>New batch</button>}</header>
     {!finished&&<><div className="field-row"><label>Batch name<input value={name} disabled={busy||!!id} onChange={e=>setName(e.target.value)}/></label>
     {!id&&<label>Default exam code<select value={fallback} onChange={e=>{const code=e.target.value;setFallback(code);setRows(rows.map(r=>!r.code?{...r,code,answerCode:code===NO_EXAM_CODE?uncodedKey:code}:r))}}><option value="">Confirm per sheet</option>{[...new Set([...codes,NO_EXAM_CODE])].map(k=><option key={k}>{k}</option>)}</select></label>}
@@ -118,8 +121,8 @@ export default function BatchGrading({exam,resume,initialFiles,detect,history,fr
     {!!library.length&&<button disabled={busy} onClick={addSamples}><Library/>Load {library.length} sample sheets</button>}
     <input hidden ref={el=>{folder.current=el;el?.setAttribute('webkitdirectory','')}} type="file" multiple onChange={e=>{add(Array.from(e.target.files??[]));e.target.value=''}}/>
     <input hidden ref={files} type="file" multiple accept="image/png,image/jpeg" onChange={e=>{add(Array.from(e.target.files??[]));e.target.value=''}}/></div>
-    <label className="checkline"><input type="checkbox" checked={aligned} disabled={busy} onChange={e=>setAligned(e.target.checked)}/>Images already aligned to 1200 × 1700 px</label></>}
-    {rows.length>0?<div className={view?'batch-sheet-layout':undefined}><div className="batch-table"><table><thead><tr><th><input type="checkbox" aria-label="Select all" disabled={busy||!!id} checked={rows.every(r=>r.selected||r.status==='graded')} onChange={e=>setRows(rows.map(r=>({...r,selected:e.target.checked})))}/></th><th>Sheet</th><th>Exam code</th><th>Result</th></tr></thead>
+    <label className="checkline"><input type="checkbox" checked={libraryOnly||aligned} disabled={busy||libraryOnly} onChange={e=>setAligned(e.target.checked)}/>{libraryOnly?'Library sheets are already aligned':'Uploaded images already aligned to 1200 × 1700 px'}</label></>}
+    {rows.length>0?<div className={view?'batch-queue batch-sheet-layout':'batch-queue'}><div className="batch-table"><table><thead><tr><th><input type="checkbox" aria-label="Select all" disabled={busy||!!id} checked={rows.every(r=>r.selected||r.status==='graded')} onChange={e=>setRows(rows.map(r=>({...r,selected:e.target.checked})))}/></th><th>Sheet</th><th>Exam code</th><th>Result</th></tr></thead>
     <tbody>{rows.map(r=><tr key={r.path} className={r.path===view?.path?'is-viewed':''}><td><input aria-label={'Select '+r.path} type="checkbox" disabled={busy||r.status==='graded'} checked={r.selected} onChange={e=>patch(r.path,{selected:e.target.checked})}/></td>
     <td>{r.status==='graded'?<button className="view-graded-row" onClick={()=>openSheet(r.path)}>{r.path}</button>:r.path}</td>
     <td>{id?r.code:<select aria-label={'Exam code '+r.path} value={r.code} disabled={busy} onChange={e=>patch(r.path,{code:e.target.value,answerCode:e.target.value===NO_EXAM_CODE?uncodedKey:e.target.value})}><option value="">Choose code…</option>{[...new Set([...codes,NO_EXAM_CODE])].map(c=><option key={c}>{c}</option>)}</select>}</td>
@@ -132,7 +135,7 @@ export default function BatchGrading({exam,resume,initialFiles,detect,history,fr
     {!id&&!!rows.length&&!busy&&<button onClick={()=>setRows([])}>Clear list</button>}
     {id&&<button className={finished?"action-primary":undefined} disabled={busy} onClick={()=>history(id)}>Open saved batch</button>}
     <span role="status">{done}/{rows.length} sheets saved. {notice}</span></footer>
-  </section><details className="studio-panel saved-batch-list"><summary>Saved batches · {exam.course} ({recent.length})</summary>
-  <div>{recent.length?recent.slice(0,5).map(b=><button className="archive-row" key={b.id} onClick={()=>history(b.id)}>{b.name}<span>{b.graded}/{b.total} saved</span></button>):<p>No saved batches for this exam yet.</p>}
+  </section><details className="studio-panel saved-batch-list"><summary>Saved batches ({visible.length})</summary>
+  <div>{recent.some(b=>b.included_in_batch===1)&&<label><input type="checkbox" checked={showIncluded} onChange={e=>setShowIncluded(e.target.checked)}/> Show earlier single sheets included in a batch</label>}{visible.length?visible.map(b=><button className="archive-row" key={b.id} onClick={()=>history(b.id)}>{b.name}<span>{b.graded}/{b.total} saved</span></button>):<p>No saved batches for this exam yet.</p>}
   <button onClick={()=>history()}>View full history</button></div></details></div>
 }

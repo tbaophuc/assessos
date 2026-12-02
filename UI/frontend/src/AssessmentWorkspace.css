@@ -42,8 +42,10 @@
   .workspace-scroll:has(.batch-workspace){display:flex;flex-direction:column;overflow:hidden}
   .batch-workspace{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
   .batch-workspace>.studio-panel:first-child{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(5px,1vh,12px);margin:0}
-  .batch-workspace .batch-sheet-layout,.batch-workspace>.studio-panel>.batch-table,.batch-workspace .import-empty{flex:1;min-height:65px;height:auto;max-height:none}
-  .batch-workspace .batch-sheet-layout .batch-table{max-height:none}
+  .batch-workspace .batch-queue,.batch-workspace .import-empty{flex:1;min-width:0;min-height:0;height:auto}
+  .batch-queue{display:grid;grid-template-rows:minmax(0,1fr)}
+  .batch-workspace .batch-queue>.batch-table{min-width:0;min-height:0;max-height:none;overscroll-behavior:contain}
+  .batch-workspace footer{flex:none}
   .batch-workspace .saved-batch-list{margin:0;padding:8px 14px}
   .batch-workspace .import-empty{display:grid;place-items:center}
 }

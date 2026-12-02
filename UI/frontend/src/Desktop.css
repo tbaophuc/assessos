@@ -66,3 +66,38 @@ html,body,#root{height:100%;min-height:0;margin:0;overflow:hidden}
 .batch-library {display:grid;gap:10px;margin:14px 0;background:white;padding:18px;border:1px solid #cddfec;border-radius:12px}
 .batch-library button,.batch-library select {font:inherit;padding:6px 10px;border:1px solid #c2dae8;border-radius:6px;background:#f0f7fb;color:#194963}
 .batch-library button svg {height:15px;vertical-align:middle}
+
+.studio-shell .assessos-header {
+  gap: clamp(10px, 1vw, 16px);
+  padding: clamp(5px, .9vh, 12px) clamp(12px, 1.2vw, 20px);
+  border-radius: 12px;
+  background: linear-gradient(115deg, #091b42, #0b1232 65%, #262366);
+}
+.assessos-mark {
+  display: inline-block;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  flex: none;
+  background: #0b1537 url('/assessment-brand.png') 18% 48% / 425% auto no-repeat;
+}
+.assessos-header .assessos-mark { width: clamp(40px, 6vh, 64px); }
+.assessos-name { color: white; }
+.assessos-name span {
+  color: #85bfff;
+  background: linear-gradient(120deg,#4ddaff,#aa99ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.assessos-header small { color: #c6d5ef; font-size: clamp(12px, 1vw, 17px); }
+
+.distribution{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:2px 6px;flex:1;min-height:0;font-size:10px;color:#456077}
+.distribution-axis{display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:1}
+.distribution{margin:0}
+.distribution-plot{min-height:0;min-width:0;border-bottom:1px solid #adc1d3;background:linear-gradient(#e3edf5 1px,transparent 1px) 0 0/100% 50%}
+.distribution-plot svg{display:block;overflow:visible}
+.distribution-plot rect:hover{fill:#498fc0}
+.distribution-labels{grid-column:2;display:flex;justify-content:space-between}
+.distribution-caption{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:clamp(10px,.72vw,12px)}
+.chart-empty{margin:auto;color:#476078;font-size:13px}
+@media print{.distribution{min-height:85px}}

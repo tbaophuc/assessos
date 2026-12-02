@@ -1,6 +1,6 @@
 # OMR Assessment Studio
 
-Run `.\Start-OMR.ps1` from the project root in PowerShell. Open [OMR Assessment Studio](http://127.0.0.1:18608/) and keep the server window open while grading. The launcher builds the React client and serves it with FastAPI on one port. An existing project virtual environment and installed frontend dependencies are required.
+Run `.\Start-OMR.cmd` from the project root in PowerShell. Open [OMR Assessment Studio](http://127.0.0.1:18608/) and keep the server window open while grading. The launcher builds the React client and serves it with FastAPI on one port. An existing project virtual environment and installed frontend dependencies are required.
 
 For a fresh checkout, run these commands from the project root:
 
@@ -8,12 +8,12 @@ For a fresh checkout, run these commands from the project root:
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r UI/backend/requirements.txt
 npm.cmd ci --prefix UI/frontend
-.\Start-OMR.ps1
+.\Start-OMR.cmd
 ```
 
 ## Share on a trusted local network
 
-Run `ipconfig` on the host and find the Wi-Fi or Ethernet IPv4 address. In PowerShell, run `.\Start-OMR.ps1 -ListenAddress YOUR_LAN_IP -Port 18609` from the project root, substituting that address. Send the URL printed by the launcher to the other device on the same network. Keep the host awake and the server window open. The existing localhost dashboard can keep using port 18608. Both instances use the same grading database by default.
+Run `ipconfig` on the host and find the Wi-Fi or Ethernet IPv4 address. In PowerShell, run `.\Start-OMR.cmd -ListenAddress YOUR_LAN_IP -Port 18609` from the project root, substituting that address. Send the URL printed by the launcher to the other device on the same network. Keep the host awake and the server window open. The existing localhost dashboard can keep using port 18608. Both instances use the same grading database by default.
 
 Only share with trusted users. The current app lets connected users view saved submissions and edit answer keys without signing in.
 

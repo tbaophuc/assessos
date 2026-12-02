@@ -3,7 +3,7 @@ param(
     [ipaddress]$ListenAddress = '127.0.0.1'
 )
 $ErrorActionPreference = 'Stop'
-$rootPath = $PSScriptRoot
+$rootPath = Split-Path -Parent $PSScriptRoot
 $frontendPath = Join-Path $rootPath 'UI/frontend'
 $pythonPath = Join-Path $rootPath '.venv/Scripts/python.exe'
 if ($ListenAddress.AddressFamily -ne [System.Net.Sockets.AddressFamily]::InterNetwork -or $ListenAddress.Equals([ipaddress]::Any)) {

@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from core.grading import load_answer_key
-from demo_omr import read_image, save_image
+from scripts.demo_omr import read_image, save_image
 from scripts.batch_test import process_image
 from scripts.demo_high_scores import CASES, make_sheet
 from scripts.generate_test_data import camera_image

@@ -44,6 +44,7 @@ app = FastAPI(
 
 EXAM_FOLDERS = ROOT / "exam_folders"
 for route, folder in [("big-data/phieu", "Big_Data_Form20/phieu"),
+                      ("data-science-ai/phieu", "Data_Science_and_Artificial_Intelligence_Form20/phieu"),
                       ("machine-learning/phieu", "Machine_Learning_Form40/phieu"),
                       ("marketing/phieu", "Marketing_Research_Form40/phieu"),
                       ("graphic/phieu", "Graphic_Design_Form40/phieu"),

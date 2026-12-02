@@ -12,7 +12,7 @@ from core.errors import OMRValidationError
 from core.image_pipeline import process_sheet
 from core.preprocessing import binarize, gaussian_blur
 from core.input_adapter import prepare_omr_input
-from demo_omr import read_image
+from scripts.demo_omr import read_image
 
 ROOT = Path(__file__).resolve().parents[1]
 

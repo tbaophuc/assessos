@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 from core.grading import load_answer_key
-from demo_omr import read_image, save_image
+from scripts.demo_omr import read_image, save_image
 from scripts.batch_test import process_image, write_json
 from scripts.generate_test_data import camera_image
 

@@ -23,8 +23,8 @@ result = review_and_regrade(raw, corrections, key, config['grading'], template=t
 
 ```powershell
 python -m pytest tests -q
-python demo_omr.py --answer-key configs/answer_key.json --corrections configs/corrections_demo.json
-python demo_omr.py output_b05/binary.png --mode binary --aligned-image output_b05/aligned.png --answer-key configs/answer_key.json --corrections configs/corrections_demo.json
+python scripts/demo_omr.py --answer-key configs/answer_key.json --corrections configs/corrections_demo.json
+python scripts/demo_omr.py output_b05/binary.png --mode binary --aligned-image output_b05/aligned.png --answer-key configs/answer_key.json --corrections configs/corrections_demo.json
 ```
 
 The demo corrections file is an intentionally artificial override of question 20 on B's blank sheet, not an inference about its answer. It tests regrading from 0 to 0.5. Do not apply this file to actual submissions. Use an empty JSON object `{}` with --corrections to export crops of uncertain questions without changing answers. Binary inputs require the matching aligned image to enable review. The CLI exports crops for all corrected and originally uncertain questions, and keeps the original recognition and grade JSON output paths; review results go to outputs/review/results.json. Outputs are demo files overwritten per run (old crop files may remain). A/D handle per-submission storage in production.

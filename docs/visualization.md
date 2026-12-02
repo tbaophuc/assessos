@@ -26,9 +26,9 @@ Output: a new uint8 BGR image, unchanged sheet coordinates, appended 190-pixel s
 ## CLI
 
 ```powershell
-python demo_omr.py --answer-key configs/answer_key.json --visualize
-python demo_omr.py --answer-key configs/answer_key.json --corrections configs/corrections_demo.json --visualize
-python demo_omr.py output_b05/binary.png --mode binary --aligned-image output_b05/aligned.png --answer-key configs/answer_key.json --visualize
+python scripts/demo_omr.py --answer-key configs/answer_key.json --visualize
+python scripts/demo_omr.py --answer-key configs/answer_key.json --corrections configs/corrections_demo.json --visualize
+python scripts/demo_omr.py output_b05/binary.png --mode binary --aligned-image output_b05/aligned.png --answer-key configs/answer_key.json --visualize
 python -m scripts.demo_visualization
 python -m pytest tests -q
 ```

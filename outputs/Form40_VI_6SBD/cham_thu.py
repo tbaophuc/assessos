@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from core.answer_detection import recognize_answers
 from core.grading import grade_answers, load_answer_key
 from core.input_adapter import prepare_omr_input
-from demo_omr import read_image, save_image
+from scripts.demo_omr import read_image, save_image
 from utils.visualization import draw_graded_sheet
 
 

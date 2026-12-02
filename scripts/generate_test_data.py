@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 from core.answer_detection import CHOICES, validate_template
-from demo_omr import read_image, save_image
+from scripts.demo_omr import read_image, save_image
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ('clean', 'perspective', 'lighting', 'blur_noise', 'combined')

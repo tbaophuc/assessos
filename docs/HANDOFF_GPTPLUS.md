@@ -6,10 +6,10 @@ Dùng mục này cho trạng thái hiện tại. Bảng C01–C14 và các ghi c
 
 | Hạng mục | Trạng thái và bằng chứng |
 |---|---|
-| C05 · Member A | Bản hiện tại nằm trực tiếp ở [UI/frontend](UI/frontend) (React + TypeScript) và [UI/backend](UI/backend) (FastAPI). Trang chấm xem trước ảnh và gửi multipart qua proxy Vite tới FastAPI. API có `GET /api/health` và `POST /api/sheets/inspect` để kiểm tra JPG/PNG, trả tên file, định dạng và kích thước. Đã thử trên Chrome với ảnh hợp lệ, ảnh hỏng, đổi và xóa ảnh. FastAPI đã gọi pipeline B/C qua POST /api/sheets/grade. Chrome chấm Form20 mẫu 19/20, 9,5/10; đủ 20 câu khớp kết quả tham chiếu. Lưu bài qua web còn mở. |
-| C05/C09/C10 · Form20 | Đã kiểm tra lưu bài vào SQLite, sửa đáp án có lý do, chấm lại, mở lại lịch sử và xuất ảnh từ bản đã lưu. [Adapter](core/db_adapter.py) · [Xuất phiếu](scripts/export_saved_sheet.py). |
-| Demo Form40 và Form120 | Đã kiểm tra ảnh trắng và ảnh tô bằng phần mềm từ hai PDF. Phiếu tô mẫu đạt 36/40 và 108/120, cùng 9/10. Hai demo dùng template và khóa đáp án riêng. Adapter, repository và schema SQLite vẫn giới hạn 20 câu. [Form40](outputs/Form40_VI_6SBD) · [Form120](outputs/Form120_VI). |
-| C12/C13 · Tài liệu | Đã có tài liệu thuật toán và [hai sơ đồ Member C / toàn hệ thống](docs/flowchart_member_c_va_he_thong.md) thể hiện React, FastAPI và phần tích hợp còn thiếu. |
+| C05 · Member A | Bản hiện tại nằm trực tiếp ở [UI/frontend](../UI/frontend) (React + TypeScript) và [UI/backend](../UI/backend) (FastAPI). Trang chấm xem trước ảnh và gửi multipart qua proxy Vite tới FastAPI. API có `GET /api/health` và `POST /api/sheets/inspect` để kiểm tra JPG/PNG, trả tên file, định dạng và kích thước. Đã thử trên Chrome với ảnh hợp lệ, ảnh hỏng, đổi và xóa ảnh. FastAPI đã gọi pipeline B/C qua POST /api/sheets/grade. Chrome chấm Form20 mẫu 19/20, 9,5/10; đủ 20 câu khớp kết quả tham chiếu. Lưu bài qua web còn mở. |
+| C05/C09/C10 · Form20 | Đã kiểm tra lưu bài vào SQLite, sửa đáp án có lý do, chấm lại, mở lại lịch sử và xuất ảnh từ bản đã lưu. [Adapter](../core/db_adapter.py) · [Xuất phiếu](../scripts/export_saved_sheet.py). |
+| Demo Form40 và Form120 | Đã kiểm tra ảnh trắng và ảnh tô bằng phần mềm từ hai PDF. Phiếu tô mẫu đạt 36/40 và 108/120, cùng 9/10. Hai demo dùng template và khóa đáp án riêng. Adapter, repository và schema SQLite vẫn giới hạn 20 câu. [Form40](../outputs/Form40_VI_6SBD) · [Form120](../outputs/Form120_VI). |
+| C12/C13 · Tài liệu | Đã có tài liệu thuật toán và [hai sơ đồ Member C / toàn hệ thống](../docs/flowchart_member_c_va_he_thong.md) thể hiện React, FastAPI và phần tích hợp còn thiếu. |
 | Kiểm thử và C14 | Ngày 30/11 chạy lại bộ test Python: **246 đạt, 1 lỗi** tại `tests/test_answer_detection.py::test_b_pipeline` (ảnh nhị phân khác ảnh tham chiếu). C14 còn chờ luồng web hoàn chỉnh và dữ liệu giấy thật có nhãn. |
 
 ### Thứ tự triển khai đề xuất
@@ -38,7 +38,7 @@ Dùng mục này cho trạng thái hiện tại. Bảng C01–C14 và các ghi c
 
 Đọc theo thứ tự:
 
-1. `HANDOFF_GPTPLUS.md` (file này).
+1. `docs/HANDOFF_GPTPLUS.md` (file này).
 2. `README.md` và `outputs/README.md`.
 3. `docs/omr_contract.md`, `docs/integration.md`, `docs/database_integration.md`.
 4. Khi làm về thuật toán/đánh giá: `docs/omr_algorithm.md`, `docs/omr_flowcharts.md`, `docs/c13_presentation_notes.md`, rồi các báo cáo trong `reports/`.
@@ -175,10 +175,10 @@ Không dùng DB default path của D (hard-code `F:\VS saves\Project_ImageProces
 ```text
 D:\OMR_grading_system\
 ├── README.md                         # Hướng dẫn tổng quan và link tài liệu
-├── HANDOFF_GPTPLUS.md                # File bàn giao mới nhất
+├── docs/HANDOFF_GPTPLUS.md                # File bàn giao mới nhất
 ├── OMR_CODEX_HANDOFF.md              # Handoff lịch sử, có ghi chú cũ
-├── demo_omr.py                       # CLI pipeline C, output demo có tên cố định
-├── demo_b05.py                       # Smoke demo pipeline B
+├── scripts/demo_omr.py                       # CLI pipeline C, output demo có tên cố định
+├── scripts/demo_b05.py                       # Smoke demo pipeline B
 ├── requirements.txt                  # opencv-python, numpy
 ├── requirements-dev.txt              # requirements + Pillow>=10.1, pytest
 ├── configs/
@@ -335,10 +335,10 @@ Chạy PowerShell từ project root `D:\OMR_grading_system`. `.venv` có sẵn t
 
 ```powershell
 # nhận dạng ảnh B sample
-.\.venv\Scripts\python.exe demo_omr.py
+.\.venv\Scripts\python.exe scripts/demo_omr.py
 
 # chấm bằng demo key và vẽ overlay (demo key only)
-.\.venv\Scripts\python.exe demo_omr.py --answer-key configs/answer_key.json --visualize
+.\.venv\Scripts\python.exe scripts/demo_omr.py --answer-key configs/answer_key.json --visualize
 
 # demo lưu B→C→D bằng SQLite/JSON tạm
 .\.venv\Scripts\python.exe -m scripts.demo_database
@@ -378,7 +378,7 @@ Trên môi trường bàn giao đã thấy Python 3.11.0, OpenCV 5.1.0, NumPy 2.
 ## 13. Prompt có thể gửi cho GPT Plus mới
 
 ```text
-Tiếp tục project OMR trong D:\OMR_grading_system. Trước tiên đọc HANDOFF_GPTPLUS.md,
+Tiếp tục project OMR trong D:\OMR_grading_system. Trước tiên đọc docs/HANDOFF_GPTPLUS.md,
 README.md, docs/omr_contract.md, docs/integration.md, docs/database_integration.md,
 và kiểm tra workspace thật. Workspace hiện chưa có Git repo; đừng giả định source
 Member A có sẵn. Trao đổi tiếng Việt, code Python gọn.

@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-22",
+  "python": "3.11.0",
+  "opencv": "5.1.0",
+  "numpy": "2.4.6",
+  "label_policy": "intent",
+  "split": "development",
+  "holdout_evaluated": false,
+  "sha256": {
+    "configs/omr.json": "2202e5ddc734c5ed70bcbe813185ee8818ca22450025d452bdfc8e0dcc741f3b",
+    "configs/sheet_template.json": "9771a9f469f4d830436f0625d8aae029a0672207cc4f76b35c9f2a00008559f7",
+    "dataset/manifest.csv": "4932eee0f27286ba5bbfafc29c17c3e728f4396e5f93e793d1fb7bda578d0517",
+    "dataset/ground_truth.csv": "54c834e6f113d2d3498529d568ce3f1558501123d7167a8425f595a0d2eb7bf4",
+    "scripts/evaluate_omr.py": "22b87a125bfd95f43e8b3028efe12ad8e0e8d122cf6f2fd22a3d2a4a0f055cb7",
+    "dataset/development/raw/dev_01.png": "d84516fc81d036abf025325528b3e6e259ef9748c8708327e69caccb298e8de8",
+    "dataset/development/aligned/dev_01.png": "c560a1a03cccf4b1130dc87b3dc5b48de4c95267c06d397bf73b99b8c1cf482a",
+    "dataset/development/raw/dev_02.png": "7b928464f595bfccdc183e9f20eff547c667a792f624e7f3bc504c6ecbb767c1",
+    "dataset/development/aligned/dev_02.png": "d608f4b80e29f964d8433bddaa4a5d5bb1e24ecf120b1b47954b930b6e1c451b",
+    "dataset/development/raw/dev_03.png": "16582b89a98fcbfc4aa4c94dc86afed78499e122d15fcaa95930572e03a1acbd",
+    "dataset/development/aligned/dev_03.png": "1a9644d637cf0a9b330d7d117c394e08f125e3714f1ce36877fbf1ebe6d3e4d5",
+    "dataset/development/raw/dev_04.png": "04946c73da4ba8d373b350d8ce52b339a47e24ce5db017e578c1e03c11178d1d",
+    "dataset/development/aligned/dev_04.png": "1de1be3a341c100eb5d52306466c466f214dab43a9ab7797dffcf81c07bf3156",
+    "dataset/development/raw/dev_05.png": "836e107f2db17c26b8b116c336e7dda886a604bafc625c2d93ca5985d9d14315",
+    "dataset/development/aligned/dev_05.png": "24fe67ecd20a83b218bfb64a4a9b3c32e1a98a8c83dde1200f3dd64148f7cd52",
+    "dataset/development/raw/dev_06.png": "40742708641598bd3a6a66d942039aa626b5c67ec181c40c0cb602d2aac361d4",
+    "dataset/development/aligned/dev_06.png": "d4618adb5ff36825784b225912973d964796c0094a26339684c9fd5b818a1505",
+    "dataset/development/raw/dev_07.png": "d519dbe702af7b59aee3d4d1cf4048614ca7636dfdb18d5bdd992e03e1ee6367",
+    "dataset/development/aligned/dev_07.png": "81a1dad1d41037e33fb538d5eab825a959bd080252e954eb0e7063b3868bfb1f",
+    "dataset/development/raw/dev_08.png": "1e8c8cc9064512dbcf12addfc2f738bd3885d36b92d899cfe4948993090c631f",
+    "dataset/development/aligned/dev_08.png": "f661d3d2f12d725d0f7bc9cdda7b05c3f6c77f078881017cde89c63e8e4a5c5b",
+    "dataset/development/raw/dev_09.png": "1278b90aa419aedfb45bdc30dfa256902dc980800c07f780d357fec5b67a4b99",
+    "dataset/development/aligned/dev_09.png": "7b51b394796f6f5ac752b5b887986ef027d86801e289aaad4d03d431ba714929",
+    "dataset/development/raw/dev_10.png": "cde7049e3f66dc31bd1472f43aa31997066ed478f4ea0c6b49a3841feea430e2",
+    "dataset/development/aligned/dev_10.png": "1699ec3c9e2fd9ef7202024da1ae79e4d91c77f4c0cf685dbebffa336e3da2eb"
+  },
+  "analysis": {
+    "raw": {
+      "mismatches": [
+        {
+          "sheet_id": "dev_01",
+          "question": "14",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "D",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_02",
+          "question": "19",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "B",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_04",
+          "question": "8",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "D",
+          "predicted_status": "UNCERTAIN",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_04",
+          "question": "9",
+          "scenario": "ambiguous",
+          "expected_status": "UNCERTAIN",
+          "expected_answer": "",
+          "predicted_status": "VALID",
+          "predicted_answer": "A"
+        },
+        {
+          "sheet_id": "dev_07",
+          "question": "13",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "C",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        }
+      ],
+      "confusion": {
+        "VALID -> VALID": 136,
+        "MULTIPLE -> MULTIPLE": 20,
+        "BLANK -> BLANK": 30,
+        "VALID -> BLANK": 3,
+        "UNCERTAIN -> UNCERTAIN": 9,
+        "VALID -> UNCERTAIN": 1,
+        "UNCERTAIN -> VALID": 1
+      },
+      "incorrect_valid_predictions": 1
+    },
+    "aligned": {
+      "mismatches": [
+        {
+          "sheet_id": "dev_01",
+          "question": "14",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "D",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_02",
+          "question": "19",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "B",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_04",
+          "question": "8",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "D",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_05",
+          "question": "18",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "C",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        },
+        {
+          "sheet_id": "dev_07",
+          "question": "13",
+          "scenario": "light",
+          "expected_status": "VALID",
+          "expected_answer": "C",
+          "predicted_status": "BLANK",
+          "predicted_answer": ""
+        }
+      ],
+      "confusion": {
+        "VALID -> VALID": 135,
+        "MULTIPLE -> MULTIPLE": 20,
+        "BLANK -> BLANK": 30,
+        "VALID -> BLANK": 5,
+        "UNCERTAIN -> UNCERTAIN": 10
+      },
+      "incorrect_valid_predictions": 0
+    }
+  }
+}

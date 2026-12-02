@@ -1,0 +1,19 @@
+{
+    "version": "0.4-dev",
+    "recognition": {
+        "blank_threshold": 0.1,
+        "fill_threshold": 0.3,
+        "min_margin": 0.15
+    },
+    "grading": {
+        "max_score": 10.0,
+        "blank_score": 0,
+        "multiple_score": 0,
+        "review_uncertain": false
+    },
+    "preprocessing": {
+        "method": "otsu",
+        "block_size": 91,
+        "c_value": 9.0
+    }
+}

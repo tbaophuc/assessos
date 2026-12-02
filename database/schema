@@ -1,0 +1,60 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS exam_keys (
+    exam_code TEXT PRIMARY KEY,
+    title TEXT,
+    key_version TEXT NOT NULL DEFAULT 'v1',
+    answers_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS submissions (
+    submission_id TEXT PRIMARY KEY,
+    exam_code TEXT NOT NULL,
+    student_code TEXT,
+    source_image TEXT,
+    template_version TEXT,
+    key_version TEXT,
+    total_score REAL NOT NULL DEFAULT 0.0,
+    is_reviewed INTEGER NOT NULL DEFAULT 0,
+    submitted_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS submission_answers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    submission_id TEXT NOT NULL,
+    question_no INTEGER NOT NULL CHECK (question_no BETWEEN 1 AND 20),
+    selected_option TEXT,
+    status TEXT NOT NULL CHECK (status IN ('VALID', 'BLANK', 'MULTIPLE', 'UNCERTAIN')),
+    fill_ratio REAL,
+    is_correct INTEGER,
+    score_delta REAL NOT NULL DEFAULT 0.0,
+    FOREIGN KEY (submission_id) REFERENCES submissions(submission_id) ON DELETE CASCADE,
+    UNIQUE (submission_id, question_no)
+);
+
+CREATE TABLE IF NOT EXISTS edit_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    submission_id TEXT NOT NULL,
+    question_no INTEGER NOT NULL,
+    old_value TEXT,
+    new_value TEXT,
+    old_score REAL,
+    new_score REAL,
+    edited_at TEXT NOT NULL,
+    FOREIGN KEY (submission_id) REFERENCES submissions(submission_id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS submission_evidence (
+    submission_id TEXT PRIMARY KEY REFERENCES submissions(submission_id) ON DELETE CASCADE,
+    archive_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS submission_reviews (
+    submission_id TEXT NOT NULL REFERENCES submissions(submission_id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL,
+    saved_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    previous_score REAL NOT NULL,
+    total_score REAL NOT NULL,
+    corrections_json TEXT NOT NULL,
+    PRIMARY KEY (submission_id, revision)
+);

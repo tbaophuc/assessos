@@ -1,0 +1,13 @@
+﻿case,mode,expected_score,actual_score,correct,exact_questions,passed
+score_80,aligned,8.0,8.0,16,20,True
+score_80,raw,8.0,8.0,16,20,True
+score_85,aligned,8.5,8.5,17,20,True
+score_85,raw,8.5,8.5,17,20,True
+score_90,aligned,9.0,9.0,18,20,True
+score_90,raw,9.0,9.0,18,20,True
+score_95,aligned,9.5,9.5,19,20,True
+score_95,raw,9.5,9.5,19,20,True
+score_100,aligned,10.0,10.0,20,20,True
+score_100,raw,10.0,10.0,20,20,True
+score_80_mixed,aligned,8.0,8.0,16,20,True
+score_80_mixed,raw,8.0,8.0,16,20,True

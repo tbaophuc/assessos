@@ -1,0 +1,24 @@
+{
+  "split": "development",
+  "synthetic": true,
+  "label_policy": "intent",
+  "mode": "aligned",
+  "cases": 10,
+  "questions": 200,
+  "matched": 195,
+  "exact_accuracy": 0.975,
+  "failed_sheets": [],
+  "processed_questions": 200,
+  "uncertain_rate_processed": 0.05,
+  "predicted_counts": {
+    "VALID": 135,
+    "MULTIPLE": 20,
+    "BLANK": 35,
+    "UNCERTAIN": 10
+  },
+  "recognition_config": {
+    "blank_threshold": 0.1,
+    "fill_threshold": 0.3,
+    "min_margin": 0.15
+  }
+}

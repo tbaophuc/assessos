@@ -1,0 +1,146 @@
+{
+  "questions": [
+    {
+      "question": 1,
+      "status": "VALID",
+      "answer": "A",
+      "correct_answer": "A",
+      "points": 0.5
+    },
+    {
+      "question": 2,
+      "status": "VALID",
+      "answer": "B",
+      "correct_answer": "B",
+      "points": 0.5
+    },
+    {
+      "question": 3,
+      "status": "VALID",
+      "answer": "C",
+      "correct_answer": "C",
+      "points": 0.5
+    },
+    {
+      "question": 4,
+      "status": "VALID",
+      "answer": "D",
+      "correct_answer": "D",
+      "points": 0.5
+    },
+    {
+      "question": 5,
+      "status": "VALID",
+      "answer": "A",
+      "correct_answer": "A",
+      "points": 0.5
+    },
+    {
+      "question": 6,
+      "status": "VALID",
+      "answer": "B",
+      "correct_answer": "B",
+      "points": 0.5
+    },
+    {
+      "question": 7,
+      "status": "VALID",
+      "answer": "C",
+      "correct_answer": "C",
+      "points": 0.5
+    },
+    {
+      "question": 8,
+      "status": "VALID",
+      "answer": "D",
+      "correct_answer": "D",
+      "points": 0.5
+    },
+    {
+      "question": 9,
+      "status": "VALID",
+      "answer": "A",
+      "correct_answer": "A",
+      "points": 0.5
+    },
+    {
+      "question": 10,
+      "status": "VALID",
+      "answer": "B",
+      "correct_answer": "B",
+      "points": 0.5
+    },
+    {
+      "question": 11,
+      "status": "VALID",
+      "answer": "C",
+      "correct_answer": "C",
+      "points": 0.5
+    },
+    {
+      "question": 12,
+      "status": "VALID",
+      "answer": "D",
+      "correct_answer": "D",
+      "points": 0.5
+    },
+    {
+      "question": 13,
+      "status": "VALID",
+      "answer": "A",
+      "correct_answer": "A",
+      "points": 0.5
+    },
+    {
+      "question": 14,
+      "status": "VALID",
+      "answer": "B",
+      "correct_answer": "B",
+      "points": 0.5
+    },
+    {
+      "question": 15,
+      "status": "VALID",
+      "answer": "C",
+      "correct_answer": "C",
+      "points": 0.5
+    },
+    {
+      "question": 16,
+      "status": "VALID",
+      "answer": "D",
+      "correct_answer": "D",
+      "points": 0.5
+    },
+    {
+      "question": 17,
+      "status": "VALID",
+      "answer": "A",
+      "correct_answer": "A",
+      "points": 0.5
+    },
+    {
+      "question": 18,
+      "status": "VALID",
+      "answer": "B",
+      "correct_answer": "B",
+      "points": 0.5
+    },
+    {
+      "question": 19,
+      "status": "VALID",
+      "answer": "C",
+      "correct_answer": "C",
+      "points": 0.5
+    },
+    {
+      "question": 20,
+      "status": "VALID",
+      "answer": "D",
+      "correct_answer": "D",
+      "points": 0.5
+    }
+  ],
+  "correct": 20,
+  "score": 10.0
+}

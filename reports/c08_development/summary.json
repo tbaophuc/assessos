@@ -1,0 +1,80 @@
+{
+  "split": "development",
+  "synthetic": true,
+  "label_policy": "intent",
+  "holdout_evaluated": false,
+  "active_config_modified": false,
+  "baseline": {
+    "raw": {
+      "questions": 200,
+      "matched": 195,
+      "incorrect_valid": 1,
+      "uncertain": 10,
+      "pipeline_errors": 0
+    },
+    "aligned": {
+      "questions": 200,
+      "matched": 195,
+      "incorrect_valid": 0,
+      "uncertain": 10,
+      "pipeline_errors": 0
+    }
+  },
+  "selected": {
+    "config": {
+      "blank_threshold": 0.08,
+      "fill_threshold": 0.3,
+      "min_margin": 0.15
+    },
+    "metrics": {
+      "raw": {
+        "questions": 200,
+        "matched": 196,
+        "incorrect_valid": 0,
+        "uncertain": 11,
+        "pipeline_errors": 0
+      },
+      "aligned": {
+        "questions": 200,
+        "matched": 195,
+        "incorrect_valid": 0,
+        "uncertain": 10,
+        "pipeline_errors": 0
+      }
+    },
+    "eligible": true
+  },
+  "grid": {
+    "blank_threshold": [
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.15
+    ],
+    "fill_threshold": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45
+    ],
+    "min_margin": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ]
+  },
+  "candidates": 240,
+  "source_sha256": {
+    "recognition_v1.csv": "a8e66f57069d3fa0bc7b01c2b9352894b8f983e600a8c96f42cc3091e6e59833",
+    "recognition_v1_aligned.csv": "9fdd6caf908d1437f7229ff7e1da662a4acdd3b1e5f36ea94444a24bf82ad2d7"
+  },
+  "script_sha256": "80cddb5219b17c28a98814802dc837ae21dba52b2a103ecf44c81061c593a289"
+}

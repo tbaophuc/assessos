@@ -1,0 +1,22 @@
+{
+  "raw": {
+    "metrics": {
+      "questions": 200,
+      "matched": 196,
+      "incorrect_valid": 0,
+      "uncertain": 11,
+      "pipeline_errors": 0
+    },
+    "fresh_image_predictions_match_cached": true
+  },
+  "aligned": {
+    "metrics": {
+      "questions": 200,
+      "matched": 195,
+      "incorrect_valid": 0,
+      "uncertain": 10,
+      "pipeline_errors": 0
+    },
+    "fresh_image_predictions_match_cached": true
+  }
+}

@@ -1,0 +1,316 @@
+[
+  {
+    "question": 1,
+    "answer": null,
+    "status": "UNCERTAIN",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.14878892733564014
+    },
+    "marked_choices": [],
+    "margin": 0.14878892733564014,
+    "needs_review": true
+  },
+  {
+    "question": 2,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.8823529411764706,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.8823529411764706,
+    "needs_review": false
+  },
+  {
+    "question": 3,
+    "answer": null,
+    "status": "BLANK",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [],
+    "margin": 0.0,
+    "needs_review": false
+  },
+  {
+    "question": 4,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.9826989619377162,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.9826989619377162,
+    "needs_review": false
+  },
+  {
+    "question": 5,
+    "answer": null,
+    "status": "UNCERTAIN",
+    "fill_ratios": {
+      "A": 0.8823529411764706,
+      "B": 0.1695501730103806,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "A"
+    ],
+    "margin": 0.71280276816609,
+    "needs_review": true
+  },
+  {
+    "question": 6,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.6505190311418685,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.6505190311418685,
+    "needs_review": false
+  },
+  {
+    "question": 7,
+    "answer": null,
+    "status": "BLANK",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [],
+    "margin": 0.0,
+    "needs_review": false
+  },
+  {
+    "question": 8,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.9930795847750865,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.9930795847750865,
+    "needs_review": false
+  },
+  {
+    "question": 9,
+    "answer": "D",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.8858131487889274
+    },
+    "marked_choices": [
+      "D"
+    ],
+    "margin": 0.8858131487889274,
+    "needs_review": false
+  },
+  {
+    "question": 10,
+    "answer": "B",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.8858131487889274,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "B"
+    ],
+    "margin": 0.8858131487889274,
+    "needs_review": false
+  },
+  {
+    "question": 11,
+    "answer": null,
+    "status": "MULTIPLE",
+    "fill_ratios": {
+      "A": 0.9930795847750865,
+      "B": 0.8546712802768166,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "A",
+      "B"
+    ],
+    "margin": 0.1384083044982699,
+    "needs_review": false
+  },
+  {
+    "question": 12,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.9515570934256056,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.9515570934256056,
+    "needs_review": false
+  },
+  {
+    "question": 13,
+    "answer": null,
+    "status": "BLANK",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [],
+    "margin": 0.0,
+    "needs_review": false
+  },
+  {
+    "question": 14,
+    "answer": "B",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.5640138408304498,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "B"
+    ],
+    "margin": 0.5640138408304498,
+    "needs_review": false
+  },
+  {
+    "question": 15,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.8754325259515571,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.8754325259515571,
+    "needs_review": false
+  },
+  {
+    "question": 16,
+    "answer": "C",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.9930795847750865,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "C"
+    ],
+    "margin": 0.9930795847750865,
+    "needs_review": false
+  },
+  {
+    "question": 17,
+    "answer": "A",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.9515570934256056,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "A"
+    ],
+    "margin": 0.9515570934256056,
+    "needs_review": false
+  },
+  {
+    "question": 18,
+    "answer": "B",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.8546712802768166,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "marked_choices": [
+      "B"
+    ],
+    "margin": 0.8546712802768166,
+    "needs_review": false
+  },
+  {
+    "question": 19,
+    "answer": null,
+    "status": "MULTIPLE",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.9550173010380623,
+      "D": 0.9930795847750865
+    },
+    "marked_choices": [
+      "C",
+      "D"
+    ],
+    "margin": 0.03806228373702425,
+    "needs_review": false
+  },
+  {
+    "question": 20,
+    "answer": "D",
+    "status": "VALID",
+    "fill_ratios": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.9411764705882353
+    },
+    "marked_choices": [
+      "D"
+    ],
+    "margin": 0.9411764705882353,
+    "needs_review": false
+  }
+]

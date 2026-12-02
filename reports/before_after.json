@@ -1,0 +1,149 @@
+{
+  "baseline": "v0.4-dev, 171 passed in 0.96s",
+  "after_test_log": "........................................................................ [ 36%]\n........................................................................ [ 72%]\n........................................................                 [100%]\n200 passed in 1.22s",
+  "python": "3.13.5",
+  "opencv": "4.13.0",
+  "comparisons": [
+    {
+      "file": "outputs/recognition/results.json",
+      "comparison": "JSON value equality",
+      "equal": true,
+      "before_sha256": "6f3d53e9bc5323e10bc1749d57eae2f75a6b805e5a9a01a461c2818b10e98d10",
+      "after_sha256": "6f3d53e9bc5323e10bc1749d57eae2f75a6b805e5a9a01a461c2818b10e98d10"
+    },
+    {
+      "file": "outputs/grading/results.json",
+      "comparison": "JSON value equality",
+      "equal": true,
+      "before_sha256": "de5f2a1c865cdc53a98aa3700b32282269921bf887656616e0bb26a6bdd4def1",
+      "after_sha256": "de5f2a1c865cdc53a98aa3700b32282269921bf887656616e0bb26a6bdd4def1"
+    },
+    {
+      "file": "outputs/review/results.json",
+      "comparison": "JSON value equality",
+      "equal": true,
+      "before_sha256": "5412b6de3dbbade79fd6a465ee8e61af21d7d627f7234fa3b4aaf2ac0ae9877f",
+      "after_sha256": "5412b6de3dbbade79fd6a465ee8e61af21d7d627f7234fa3b4aaf2ac0ae9877f"
+    },
+    {
+      "file": "outputs/graded_images/mixed_demo_results.json",
+      "comparison": "JSON value equality",
+      "equal": true,
+      "before_sha256": "9be5b40ea11829e00c1d7cb591de5fb30cd17622f8399aa1aa84d6dd342ade08",
+      "after_sha256": "9be5b40ea11829e00c1d7cb591de5fb30cd17622f8399aa1aa84d6dd342ade08"
+    },
+    {
+      "file": "outputs/graded_images/mixed_demo.png",
+      "comparison": "byte equality",
+      "equal": true,
+      "before_sha256": "2fd4638850d0e61b1ee50348798e3e0d0bac13105e0f61a54b4283e188e545c0",
+      "after_sha256": "2fd4638850d0e61b1ee50348798e3e0d0bac13105e0f61a54b4283e188e545c0"
+    },
+    {
+      "file": "outputs/graded_images/graded_sheet.png",
+      "comparison": "byte equality",
+      "equal": true,
+      "before_sha256": "e5f555c573095a64c99b23ac0bf6d5ccbad593738f05805531e366d5ae3fae7d",
+      "after_sha256": "e5f555c573095a64c99b23ac0bf6d5ccbad593738f05805531e366d5ae3fae7d"
+    },
+    {
+      "file": "outputs/review/question_20.png",
+      "comparison": "byte equality",
+      "equal": true,
+      "before_sha256": "48947ccbb0342d7f403df0ca4277206809a51d1001fb2979a7673a14b5dde268",
+      "after_sha256": "48947ccbb0342d7f403df0ca4277206809a51d1001fb2979a7673a14b5dde268"
+    }
+  ],
+  "b_original_files": [
+    {
+      "file": "configs/sheet_template.json",
+      "unchanged": true
+    },
+    {
+      "file": "core/__init__.py",
+      "unchanged": true
+    },
+    {
+      "file": "core/image_pipeline.py",
+      "unchanged": true
+    },
+    {
+      "file": "core/preprocessing.py",
+      "unchanged": true
+    },
+    {
+      "file": "core/sheet_detection.py",
+      "unchanged": true
+    },
+    {
+      "file": "demo_b05.py",
+      "unchanged": true
+    },
+    {
+      "file": "output_b05/aligned.png",
+      "unchanged": true
+    },
+    {
+      "file": "output_b05/binary.png",
+      "unchanged": true
+    },
+    {
+      "file": "output_b06/FORM20-DEMO-01_overlay.png",
+      "unchanged": true
+    },
+    {
+      "file": "requirements.txt",
+      "unchanged": true
+    },
+    {
+      "file": "samples/phieu_nghieng.png",
+      "unchanged": true
+    },
+    {
+      "file": "utils/__init__.py",
+      "unchanged": true
+    },
+    {
+      "file": "utils/debug_overlay.py",
+      "unchanged": true
+    }
+  ],
+  "summary": {
+    "blank": {
+      "correct": 0,
+      "wrong": 20,
+      "blank": 20,
+      "multiple": 0,
+      "uncertain": 0,
+      "final_score": 0.0,
+      "needs_review": false
+    },
+    "blank_review_demo": {
+      "correct": 1,
+      "wrong": 19,
+      "blank": 19,
+      "multiple": 0,
+      "uncertain": 0,
+      "final_score": 0.5,
+      "needs_review": false
+    },
+    "mixed_before_review": {
+      "correct": 4,
+      "wrong": 16,
+      "blank": 3,
+      "multiple": 3,
+      "uncertain": 6,
+      "final_score": 2.0,
+      "needs_review": true
+    },
+    "mixed_after_review": {
+      "correct": 5,
+      "wrong": 15,
+      "blank": 3,
+      "multiple": 3,
+      "uncertain": 5,
+      "final_score": 2.5,
+      "needs_review": true
+    }
+  }
+}

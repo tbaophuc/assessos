@@ -1,0 +1,1281 @@
+{
+  "source": "synthetic",
+  "split": "all",
+  "mode": "raw",
+  "cases": 20,
+  "template": {
+    "template_id": "Form20_EN_6SBD_AD",
+    "version": "0.2",
+    "status": "confirmed",
+    "source_pdf": "Form20_EN_6SBD_NOLABEL.pdf",
+    "print_pdf": "Form20_AD_B01_v0_2.pdf",
+    "reference_png": "Form20_AD_1200x1700_v0_2.png",
+    "paper": {
+      "format": "A4",
+      "orientation": "portrait",
+      "width_mm": 210,
+      "height_mm": 297
+    },
+    "aligned_image": {
+      "width": 1200,
+      "height": 1700
+    },
+    "coordinates": {
+      "unit": "px",
+      "origin": "top_left",
+      "x_increases": "right",
+      "y_increases": "down",
+      "points": "[x, y], integer pixel centers",
+      "rectangles": "[x, y, width, height]",
+      "array_slice": "image[y:y+height, x:x+width]"
+    },
+    "alignment": {
+      "corner_order": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "page_corners_xy": [
+        [
+          0,
+          0
+        ],
+        [
+          1199,
+          0
+        ],
+        [
+          1199,
+          1699
+        ],
+        [
+          0,
+          1699
+        ]
+      ],
+      "printed_corner_marks": {
+        "TL": {
+          "center_xy": [
+            167,
+            208
+          ],
+          "bbox_xywh": [
+            151,
+            192,
+            33,
+            33
+          ]
+        },
+        "TR": {
+          "center_xy": [
+            1053,
+            208
+          ],
+          "bbox_xywh": [
+            1037,
+            192,
+            33,
+            33
+          ]
+        },
+        "BR": {
+          "center_xy": [
+            1053,
+            1519
+          ],
+          "bbox_xywh": [
+            1037,
+            1504,
+            33,
+            32
+          ]
+        },
+        "BL": {
+          "center_xy": [
+            167,
+            1519
+          ],
+          "bbox_xywh": [
+            151,
+            1504,
+            33,
+            32
+          ]
+        }
+      },
+      "printed_side_marks": {
+        "ML": {
+          "center_xy": [
+            167,
+            863
+          ],
+          "bbox_xywh": [
+            151,
+            847,
+            33,
+            33
+          ]
+        },
+        "MR": {
+          "center_xy": [
+            1053,
+            863
+          ],
+          "bbox_xywh": [
+            1037,
+            847,
+            33,
+            33
+          ]
+        }
+      },
+      "orientation_mark": {
+        "shape": "square",
+        "position": "below_answer_grid",
+        "center_xy": [
+          609,
+          1477
+        ],
+        "bbox_xywh": [
+          598,
+          1466,
+          24,
+          24
+        ]
+      }
+    },
+    "layout": {
+      "question_count": 20,
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "blocks": [
+        {
+          "side": "left",
+          "first": 1,
+          "last": 10
+        },
+        {
+          "side": "right",
+          "first": 11,
+          "last": 20
+        }
+      ]
+    },
+    "bubble": {
+      "outer_radius_px": 14.5,
+      "outline_width_px": 1.02,
+      "roi_type": "inner_square",
+      "roi_side_px": 17
+    },
+    "questions": [
+      {
+        "number": 1,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1058
+            ],
+            "roi_xywh": [
+              422,
+              1050,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1058
+            ],
+            "roi_xywh": [
+              458,
+              1050,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1058
+            ],
+            "roi_xywh": [
+              494,
+              1050,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1058
+            ],
+            "roi_xywh": [
+              530,
+              1050,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 2,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1098
+            ],
+            "roi_xywh": [
+              422,
+              1090,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1098
+            ],
+            "roi_xywh": [
+              458,
+              1090,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1098
+            ],
+            "roi_xywh": [
+              494,
+              1090,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1098
+            ],
+            "roi_xywh": [
+              530,
+              1090,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 3,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1141
+            ],
+            "roi_xywh": [
+              422,
+              1133,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1141
+            ],
+            "roi_xywh": [
+              458,
+              1133,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1141
+            ],
+            "roi_xywh": [
+              494,
+              1133,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1141
+            ],
+            "roi_xywh": [
+              530,
+              1133,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 4,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1182
+            ],
+            "roi_xywh": [
+              422,
+              1174,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1182
+            ],
+            "roi_xywh": [
+              458,
+              1174,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1182
+            ],
+            "roi_xywh": [
+              494,
+              1174,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1182
+            ],
+            "roi_xywh": [
+              530,
+              1174,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 5,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1225
+            ],
+            "roi_xywh": [
+              422,
+              1217,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1225
+            ],
+            "roi_xywh": [
+              458,
+              1217,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1225
+            ],
+            "roi_xywh": [
+              494,
+              1217,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1225
+            ],
+            "roi_xywh": [
+              530,
+              1217,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 6,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1267
+            ],
+            "roi_xywh": [
+              422,
+              1259,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1267
+            ],
+            "roi_xywh": [
+              458,
+              1259,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1267
+            ],
+            "roi_xywh": [
+              494,
+              1259,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1267
+            ],
+            "roi_xywh": [
+              530,
+              1259,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 7,
+        "choices": {
+          "A": {
+            "center_xy": [
+              429,
+              1309
+            ],
+            "roi_xywh": [
+              421,
+              1301,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              465,
+              1309
+            ],
+            "roi_xywh": [
+              457,
+              1301,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              501,
+              1309
+            ],
+            "roi_xywh": [
+              493,
+              1301,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              537,
+              1309
+            ],
+            "roi_xywh": [
+              529,
+              1301,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 8,
+        "choices": {
+          "A": {
+            "center_xy": [
+              430,
+              1351
+            ],
+            "roi_xywh": [
+              422,
+              1343,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              465,
+              1351
+            ],
+            "roi_xywh": [
+              457,
+              1343,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              502,
+              1351
+            ],
+            "roi_xywh": [
+              494,
+              1343,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              537,
+              1351
+            ],
+            "roi_xywh": [
+              529,
+              1343,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 9,
+        "choices": {
+          "A": {
+            "center_xy": [
+              431,
+              1394
+            ],
+            "roi_xywh": [
+              423,
+              1386,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1394
+            ],
+            "roi_xywh": [
+              458,
+              1386,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              503,
+              1394
+            ],
+            "roi_xywh": [
+              495,
+              1386,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1394
+            ],
+            "roi_xywh": [
+              530,
+              1386,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 10,
+        "choices": {
+          "A": {
+            "center_xy": [
+              431,
+              1435
+            ],
+            "roi_xywh": [
+              423,
+              1427,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              466,
+              1435
+            ],
+            "roi_xywh": [
+              458,
+              1427,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              503,
+              1435
+            ],
+            "roi_xywh": [
+              495,
+              1427,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              538,
+              1435
+            ],
+            "roi_xywh": [
+              530,
+              1427,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 11,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1058
+            ],
+            "roi_xywh": [
+              643,
+              1050,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1058
+            ],
+            "roi_xywh": [
+              678,
+              1050,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1058
+            ],
+            "roi_xywh": [
+              714,
+              1050,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1058
+            ],
+            "roi_xywh": [
+              750,
+              1050,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 12,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1098
+            ],
+            "roi_xywh": [
+              643,
+              1090,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1098
+            ],
+            "roi_xywh": [
+              678,
+              1090,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1098
+            ],
+            "roi_xywh": [
+              714,
+              1090,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1098
+            ],
+            "roi_xywh": [
+              750,
+              1090,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 13,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1141
+            ],
+            "roi_xywh": [
+              643,
+              1133,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1141
+            ],
+            "roi_xywh": [
+              678,
+              1133,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1141
+            ],
+            "roi_xywh": [
+              714,
+              1133,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1141
+            ],
+            "roi_xywh": [
+              750,
+              1133,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 14,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1182
+            ],
+            "roi_xywh": [
+              643,
+              1174,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1182
+            ],
+            "roi_xywh": [
+              678,
+              1174,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1182
+            ],
+            "roi_xywh": [
+              714,
+              1174,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1182
+            ],
+            "roi_xywh": [
+              750,
+              1174,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 15,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1225
+            ],
+            "roi_xywh": [
+              643,
+              1217,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1225
+            ],
+            "roi_xywh": [
+              678,
+              1217,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1225
+            ],
+            "roi_xywh": [
+              714,
+              1217,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1225
+            ],
+            "roi_xywh": [
+              750,
+              1217,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 16,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1267
+            ],
+            "roi_xywh": [
+              643,
+              1259,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1267
+            ],
+            "roi_xywh": [
+              678,
+              1259,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1267
+            ],
+            "roi_xywh": [
+              714,
+              1259,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1267
+            ],
+            "roi_xywh": [
+              750,
+              1259,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 17,
+        "choices": {
+          "A": {
+            "center_xy": [
+              650,
+              1309
+            ],
+            "roi_xywh": [
+              642,
+              1301,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1309
+            ],
+            "roi_xywh": [
+              678,
+              1301,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1309
+            ],
+            "roi_xywh": [
+              714,
+              1301,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              757,
+              1309
+            ],
+            "roi_xywh": [
+              749,
+              1301,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 18,
+        "choices": {
+          "A": {
+            "center_xy": [
+              650,
+              1351
+            ],
+            "roi_xywh": [
+              642,
+              1343,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              686,
+              1351
+            ],
+            "roi_xywh": [
+              678,
+              1343,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              722,
+              1351
+            ],
+            "roi_xywh": [
+              714,
+              1343,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              758,
+              1351
+            ],
+            "roi_xywh": [
+              750,
+              1343,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 19,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1394
+            ],
+            "roi_xywh": [
+              643,
+              1386,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              687,
+              1394
+            ],
+            "roi_xywh": [
+              679,
+              1386,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              723,
+              1394
+            ],
+            "roi_xywh": [
+              715,
+              1386,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              759,
+              1394
+            ],
+            "roi_xywh": [
+              751,
+              1386,
+              17,
+              17
+            ]
+          }
+        }
+      },
+      {
+        "number": 20,
+        "choices": {
+          "A": {
+            "center_xy": [
+              651,
+              1435
+            ],
+            "roi_xywh": [
+              643,
+              1427,
+              17,
+              17
+            ]
+          },
+          "B": {
+            "center_xy": [
+              687,
+              1435
+            ],
+            "roi_xywh": [
+              679,
+              1427,
+              17,
+              17
+            ]
+          },
+          "C": {
+            "center_xy": [
+              723,
+              1435
+            ],
+            "roi_xywh": [
+              715,
+              1427,
+              17,
+              17
+            ]
+          },
+          "D": {
+            "center_xy": [
+              759,
+              1435
+            ],
+            "roi_xywh": [
+              751,
+              1427,
+              17,
+              17
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "config": {
+    "version": "0.4-dev",
+    "recognition": {
+      "blank_threshold": 0.1,
+      "fill_threshold": 0.3,
+      "min_margin": 0.15
+    },
+    "grading": {
+      "max_score": 10.0,
+      "blank_score": 0,
+      "multiple_score": 0,
+      "review_uncertain": false
+    },
+    "preprocessing": {
+      "method": "otsu",
+      "block_size": 91,
+      "c_value": 9.0
+    }
+  },
+  "answer_key": {
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D",
+    "5": "A",
+    "6": "B",
+    "7": "C",
+    "8": "D",
+    "9": "A",
+    "10": "B",
+    "11": "C",
+    "12": "D",
+    "13": "A",
+    "14": "B",
+    "15": "C",
+    "16": "D",
+    "17": "A",
+    "18": "B",
+    "19": "C",
+    "20": "D"
+  },
+  "answer_key_path": "D:\\OMR_grading_system\\configs\\answer_key.json",
+  "purpose": "smoke_test_not_accuracy"
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.pytest_*/
+archive/
+/outputs/web_submissions/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local

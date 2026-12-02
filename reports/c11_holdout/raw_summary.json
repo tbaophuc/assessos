@@ -1,0 +1,35 @@
+{
+  "split": "holdout",
+  "synthetic": true,
+  "label_policy": "intent",
+  "mode": "raw",
+  "cases": 10,
+  "questions": 200,
+  "matched": 195,
+  "exact_accuracy": 0.975,
+  "failed_sheets": [],
+  "processed_questions": 200,
+  "uncertain_rate_processed": 0.06,
+  "predicted_counts": {
+    "VALID": 135,
+    "BLANK": 33,
+    "UNCERTAIN": 12,
+    "MULTIPLE": 20
+  },
+  "recognition_config": {
+    "blank_threshold": 0.08,
+    "fill_threshold": 0.3,
+    "min_margin": 0.15
+  },
+  "elapsed_seconds": 0.2893149999435991,
+  "config_version": "0.4-c08-locked",
+  "incorrect_valid": 0,
+  "confusion": {
+    "VALID -> VALID": 135,
+    "BLANK -> BLANK": 30,
+    "UNCERTAIN -> UNCERTAIN": 10,
+    "MULTIPLE -> MULTIPLE": 20,
+    "VALID -> BLANK": 3,
+    "VALID -> UNCERTAIN": 2
+  }
+}

@@ -1,0 +1,59 @@
+01: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+02: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+03: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+04: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+05: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+06: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+07: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+08: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+09: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+10: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+11: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+12: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+13: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+14: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+15: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+16: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+17: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+18: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+19: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+20: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+{'BLANK': 20}
+Saved: /mnt/data/refactor_work/outputs/recognition/results.json
+Correct: 0/20
+Wrong: 20/20
+Final score: 0.00
+Saved: /mnt/data/refactor_work/outputs/grading/results.json
+Saved: /mnt/data/refactor_work/outputs/graded_images/graded_sheet.png
+01: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+02: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+03: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+04: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+05: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+06: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+07: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+08: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+09: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+10: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+11: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+12: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+13: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+14: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+15: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+16: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+17: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+18: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+19: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+20: - BLANK     A=0.000 B=0.000 C=0.000 D=0.000
+{'BLANK': 20}
+Saved: /mnt/data/refactor_work/outputs/recognition/results.json
+Correct: 0/20
+Wrong: 20/20
+Final score: 0.00
+Saved: /mnt/data/refactor_work/outputs/grading/results.json
+Reviewed questions: 1
+After review: 1 correct, 19 wrong
+Final score: 0.50
+Saved: /mnt/data/refactor_work/outputs/review/results.json
+Saved: /mnt/data/refactor_work/outputs/graded_images/graded_sheet.png
+Saved: /mnt/data/refactor_work/outputs/graded_images/mixed_demo.png

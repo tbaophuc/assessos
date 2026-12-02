@@ -1,0 +1,28 @@
+........................F............................................... [ 29%]
+........................................................................ [ 59%]
+........................................................................ [ 88%]
+............................                                             [100%]
+================================== FAILURES ===================================
+_______________________________ test_b_pipeline _______________________________
+
+template = {'template_id': 'Form20_EN_6SBD_AD', 'version': '0.2', 'status': 'confirmed', 'source_pdf': 'Form20_EN_6SBD_NOLABEL.pdf', ...}
+config = {'blank_threshold': 0.08, 'fill_threshold': 0.3, 'min_margin': 0.15}
+b_binary = array([[255, 255, 255, ..., 255, 255, 255],
+       [255, 255, 255, ..., 255, 255, 255],
+       [255, 255, 255, ..., 25...255, 255, 255, ..., 255, 255, 255],
+       [255, 255, 255, ..., 255, 255, 255]],
+      shape=(1700, 1200), dtype=uint8)
+
+    def test_b_pipeline(template, config, b_binary):
+        raw = cv2.imread(str(ROOT / 'samples/phieu_nghieng.png'), cv2.IMREAD_GRAYSCALE)
+        aligned, binary = process_sheet(raw)
+        assert aligned.shape == (1700, 1200)
+>       assert np.array_equal(binary, b_binary)
+E       assert False
+E        +  where False = <function array_equal at 0x0000025A7E26E5F0>(array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]],\n      shape=(1700, 1200), dtype=uint8), array([[255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 25...255, 255, 255, ..., 255, 255, 255],\n       [255, 255, 255, ..., 255, 255, 255]],\n      shape=(1700, 1200), dtype=uint8))
+E        +    where <function array_equal at 0x0000025A7E26E5F0> = np.array_equal
+
+tests\test_answer_detection.py:123: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_answer_detection.py::test_b_pipeline - assert False
+1 failed, 243 passed in 2.96s
